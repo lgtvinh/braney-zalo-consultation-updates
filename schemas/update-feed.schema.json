@@ -1,0 +1,263 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lgtvinh/braney-zalo-consultation-updates/blob/main/schemas/update-feed.schema.json",
+  "title": "Braney Zalo Client Update Feed",
+  "description": "Signed update metadata. Signature verification and sequence enforcement are client responsibilities.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "sequence",
+    "issued_at",
+    "release",
+    "revocations",
+    "key_rollover",
+    "signature"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "release": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/release"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "revocations": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/revocationEnvelope"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "key_rollover": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/keyRolloverChain"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "signature": {
+      "$ref": "#/$defs/signature"
+    }
+  },
+  "$defs": {
+    "keyId": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key_id",
+        "algorithm",
+        "encoding",
+        "value"
+      ],
+      "properties": {
+        "key_id": {
+          "$ref": "#/$defs/keyId"
+        },
+        "algorithm": {
+          "const": "RSASSA-PKCS1-v1_5-SHA256"
+        },
+        "encoding": {
+          "const": "base64"
+        },
+        "value": {
+          "type": "string",
+          "minLength": 4,
+          "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$"
+        }
+      }
+    },
+    "signedEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "payload",
+        "signature"
+      ],
+      "properties": {
+        "payload": {
+          "type": "object"
+        },
+        "signature": {
+          "$ref": "#/$defs/signature"
+        }
+      }
+    },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "released_at",
+        "package_url",
+        "package_sha256",
+        "release_notes_url"
+      ],
+      "properties": {
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[0-9A-Za-z][0-9A-Za-z.+_-]*$"
+        },
+        "released_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "package_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "package_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "release_notes_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        }
+      }
+    },
+    "revocationPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "sequence",
+        "issued_at",
+        "revoked_ids"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "issued_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "revoked_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          }
+        }
+      }
+    },
+    "revocationEnvelope": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/signedEnvelope"
+        },
+        {
+          "properties": {
+            "payload": {
+              "$ref": "#/$defs/revocationPayload"
+            }
+          }
+        }
+      ]
+    },
+    "keyRolloverPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "issued_at",
+        "old_key_id",
+        "new_key_id",
+        "new_public_key_pem",
+        "activate_at_sequence"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "issued_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "old_key_id": {
+          "$ref": "#/$defs/keyId"
+        },
+        "new_key_id": {
+          "$ref": "#/$defs/keyId"
+        },
+        "new_public_key_pem": {
+          "type": "string",
+          "minLength": 80,
+          "pattern": "^-----BEGIN PUBLIC KEY-----[\\r\\n]+[A-Za-z0-9+/=\\r\\n]+-----END PUBLIC KEY-----[\\r\\n]*$"
+        },
+        "activate_at_sequence": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "keyRolloverCertificate": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/signedEnvelope"
+        },
+        {
+          "properties": {
+            "payload": {
+              "$ref": "#/$defs/keyRolloverPayload"
+            }
+          }
+        }
+      ]
+    },
+    "keyRolloverChain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "chain"
+      ],
+      "properties": {
+        "chain": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/keyRolloverCertificate"
+          }
+        }
+      }
+    }
+  }
+}
