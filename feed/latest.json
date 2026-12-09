@@ -1,7 +1,7 @@
 {
     "schema_version": 1,
-    "sequence": 5,
-    "issued_at": "2026-12-09T12:29:30Z",
+    "sequence": 6,
+    "issued_at": "2026-12-09T12:35:22Z",
     "release": {
         "version": "2.21.0",
         "released_at": "2026-12-09T09:46:43Z",
@@ -12,12 +12,11 @@
     "revocations": {
         "payload": {
             "schema_version": 1,
-            "sequence": 5,
-            "issued_at": "2026-12-09T12:29:30Z",
+            "sequence": 6,
+            "issued_at": "2026-12-09T12:35:22Z",
             "revoked_ids": [
                 "35dc4904-d9c6-4ccb-9911-bd0c045ee8fe",
                 "3d18dcdd-068a-4d84-9ce8-f0394035b696",
-                "40af51dc-32ba-4326-a432-f012826dad77",
                 "87690c26-dd1b-4d1c-bac8-90c4581eb74a",
                 "96d309c2-215a-4ef8-9163-65ec3d7b55bd"
             ]
@@ -26,7 +25,7 @@
             "key_id": "sha256:b0333bee90efd3fef98ff25790b173b2a0bd3fdd7d55e30cb011d3ac023fa2a8",
             "algorithm": "RSASSA-PKCS1-v1_5-SHA256",
             "encoding": "base64",
-            "value": "Wash9orkzU+/uLCOTI9izRrmg4WiEWGrfUr1/jFdnG5e97WAU8BBHZ8wNNubCeb5Q/kjy3ffB53FIaVBjZYT0YcBi4wlwEWO+gO5MwpYqjo7mF9VO1VrmNrxHzkoup02qDG7UbCTPRIqVNjEvUwbO0CXu4Qm8MDkq5lk2e7lScj6qLJ8t1QyHjql5n3XwuKvglSxk/926o2f1EE4vRyVtT/u06d3IXLhHtDZz7ualEKmc827C4narwaTwBhxpWzqgB7me+BKr9lIFMwAIerVJLvZ8RFVSkW9AbVgeXrjeiVtcsaWsF618LefinZzAcLNcmvNqo86clVdnJxmFLf+WFAMMMhUdi5UeA8nX1eamFRZMYvRnRszSb+F7aT0O9KrJqJ6Li1MzG9btfjLSiPY+R1csKlH2CExttIUMUoomWNbqC9UwzCdy10N/x2RHSDg3iHAeeU+FSYQ5MfUC5Mh+CqAtt55OXyF/Jxq9khgUajyLyZv4tlBoI+cSa8A87Zf"
+            "value": "D6wnx/Ok4mU6d58appRrO1aiTADgYk4DxGnZzgqU9MA3wtmRDDcPT0OzDOI0F+Py9JArvb9wg00eJaIw1DiXA3PhpdISTCzOxN0bv/yqlsSgE6uV1t8warLiRq0GdfsjFqLy2/ooyP8c2NAAukzTDIu4Y1hY9JFRYVJiB/Xop3l7AcIleT7jMmNs7gWeCvXLJzhCao13EVu5bRcS0itOTUMlYWd0nHSm7eKjk2270l90Sh11+5dEg9VQkJgSZMWhzoCivtMebJdnC+c4SaX8jHnN4JFz6eWKZwRIfj4FXZ+O7aBzdemLRDI4WU/SJbHSNEfr/4ofwb55o+Vq8gKYKf4KFWz0S0YzQrIaIHL8/lH/eh1/qN5vLN30qOy1wfmsb1pL81kjF6APjyCXJVJ5kRZ4g1lKVFgJC9lApt7umEEqgBEznVPSkNBvnjk2xBTyrzEkdvjeI+u4F5J7maqxa+LbsGX0fllj9liXfracwTMAgqQ2pZvfuj8YZ8ijxYJJ"
         }
     },
     "key_rollover": null,
@@ -34,6 +33,6 @@
         "key_id": "sha256:b0333bee90efd3fef98ff25790b173b2a0bd3fdd7d55e30cb011d3ac023fa2a8",
         "algorithm": "RSASSA-PKCS1-v1_5-SHA256",
         "encoding": "base64",
-        "value": "bWAXel0II2Mbu+vrM7iBB7SPsTp+BpxbKpBRCT1y7sug0UNOfJzmO2eN/YUC3/UjY6vw7W0vHa6F//2JBvFlqTtuTBRQnoFBwerQDxn7DGHXl8VRXqVZJGC1G0Ctao9cIrNI40O3eGXw7MK2x6GXMAkSyXprWtHpF4JFUomu9AULWY7NYSTZWCic0zXwIHUTkXRvb/0iMAeh481vIVv8G376eeb7CVXBFafZAuL6cXJvBSh1kvgtE6o1TM2nRkj2D/FeYLYVmp1MyxkoNY4Jh8bc6nx7+jPjp80yG99zAKnvGp0LzIndELgbctoqP4hUkLeLqD9KzZKgR0GuCTHb/kflA43LrHiJz+6ZdJu9SCv6O2fFhflwMckOUQVLyM6gqmV3MnGXKVYflv384ysB09smRxo7evLIH4cxbrFR61yKejDtaNQU3Lv/GWThOuF4jqGoAX0DWPkkEpKA5J2nfp33W9rGviEC+BDL0+hv7w8j+MVqqYMo0HfL6U1rI3Yt"
+        "value": "R7Ilbyy5Lc/qSqhiONycNUiSPAJS0eQXXAKv9LmP+ipZv19avc/tB3VI+JWMeIzs0DiA0n/e77UNslxjPVtbDxP828G1uaYkWpsVd/8wDssyqy0LAizk61VimZ6nED06HcVrHEhZ4oFt8f0h18BXimi+SZxd96hMtug3bU7v08ppxQkAQg2cvD0gHI2DqaCihDhEWY1tV0CJ0ZtLxRW2uXDnVbRku5g8LIXuvmVmY1umI2GlF0YqMM47r1jpxv1Cw/lMpM1hDFxa84t03NISEXJSjuwhz8foRFPiwCJqXOukQ0SGNrtQuuS93b4jYbciQndpMNeBmyIjIhb/bMBNlbAekcOZNJqJ/4UMkMgvGpTXLx4+Sb7r/N4K5djEXkTsRjoACmlZ0Q0Zplf2Pe49vcREFjyUq/uf7+q82otWqyR1wl2lFGv7QbafGnbqi2iDykzOnaz3XLBh7kpZIGNTNNKozEx+EPHTyaXpGKp1Ea96NXKI0rXkiSScVPyHVu+K"
     }
 }
