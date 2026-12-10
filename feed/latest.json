@@ -1,19 +1,13 @@
 {
     "schema_version": 1,
-    "sequence": 6,
-    "issued_at": "2026-12-09T12:35:22Z",
-    "release": {
-        "version": "2.21.0",
-        "released_at": "2026-12-09T09:46:43Z",
-        "package_url": "https://github.com/lgtvinh/braney-zalo-consultation-updates/releases/download/v2.21.0/braney-zalo-consultation-manager-2.21.0-20261209-094436-8358645.zip",
-        "package_sha256": "4b0663dbe6ddfce13b4b92983eebda18471fda57ad721f48cb4cc27d6840235e",
-        "release_notes_url": "https://github.com/lgtvinh/braney-zalo-consultation-updates/releases/tag/v2.21.0"
-    },
+    "sequence": 7,
+    "issued_at": "2026-12-10T04:52:24Z",
+    "release": null,
     "revocations": {
         "payload": {
             "schema_version": 1,
-            "sequence": 6,
-            "issued_at": "2026-12-09T12:35:22Z",
+            "sequence": 7,
+            "issued_at": "2026-12-10T04:52:24Z",
             "revoked_ids": [
                 "35dc4904-d9c6-4ccb-9911-bd0c045ee8fe",
                 "3d18dcdd-068a-4d84-9ce8-f0394035b696",
@@ -25,7 +19,7 @@
             "key_id": "sha256:b0333bee90efd3fef98ff25790b173b2a0bd3fdd7d55e30cb011d3ac023fa2a8",
             "algorithm": "RSASSA-PKCS1-v1_5-SHA256",
             "encoding": "base64",
-            "value": "D6wnx/Ok4mU6d58appRrO1aiTADgYk4DxGnZzgqU9MA3wtmRDDcPT0OzDOI0F+Py9JArvb9wg00eJaIw1DiXA3PhpdISTCzOxN0bv/yqlsSgE6uV1t8warLiRq0GdfsjFqLy2/ooyP8c2NAAukzTDIu4Y1hY9JFRYVJiB/Xop3l7AcIleT7jMmNs7gWeCvXLJzhCao13EVu5bRcS0itOTUMlYWd0nHSm7eKjk2270l90Sh11+5dEg9VQkJgSZMWhzoCivtMebJdnC+c4SaX8jHnN4JFz6eWKZwRIfj4FXZ+O7aBzdemLRDI4WU/SJbHSNEfr/4ofwb55o+Vq8gKYKf4KFWz0S0YzQrIaIHL8/lH/eh1/qN5vLN30qOy1wfmsb1pL81kjF6APjyCXJVJ5kRZ4g1lKVFgJC9lApt7umEEqgBEznVPSkNBvnjk2xBTyrzEkdvjeI+u4F5J7maqxa+LbsGX0fllj9liXfracwTMAgqQ2pZvfuj8YZ8ijxYJJ"
+            "value": "eDhxmKQXAweXOjSbJM8whD9WNszem6go9QXoP/xRsq2UDI34oSatj+YGm1rAG9tyjs5FqZ9lJMWKZ3o7sOwktst+F7xHBzGnYUf+WUbcVczJnbnC5xmj+OmBqal9r774vlI1fBdgQmH33mhwB1URKoCZM4Py9/Z5sFPAy9cZ60ZpKqj7jpS8OAoWe/szlxrWgIPPUD5iwQz9wZMvMCJtgGo06aheuvNRWWhEQZwwdnJGsx/Jo0LoRS3xwfvFAPRaTuDRN9VGxBXI1LrpyCnrslq5/4YgqpraijK8PuR9QW8J5tBO+r2l5/BgFWqU69zhPoIXP7hXJ9Q2O+0meFCT6KfwVnKJ2PTtJy5U013+yaaSSiMq6V+d/i468Poafp27XPfQnIe6re7z5zLx3ELFD/zIMo2ZzLrYzNWvkRXH2iOUcJZqGubfWmjaLbzreN8KQaHLvkv2BpAQ4Y2z+4aQYax5MUkqs7O/CNDdz/W3Z6+HxsOL0NfbLRFdUuND0dK+"
         }
     },
     "key_rollover": null,
@@ -33,6 +27,6 @@
         "key_id": "sha256:b0333bee90efd3fef98ff25790b173b2a0bd3fdd7d55e30cb011d3ac023fa2a8",
         "algorithm": "RSASSA-PKCS1-v1_5-SHA256",
         "encoding": "base64",
-        "value": "R7Ilbyy5Lc/qSqhiONycNUiSPAJS0eQXXAKv9LmP+ipZv19avc/tB3VI+JWMeIzs0DiA0n/e77UNslxjPVtbDxP828G1uaYkWpsVd/8wDssyqy0LAizk61VimZ6nED06HcVrHEhZ4oFt8f0h18BXimi+SZxd96hMtug3bU7v08ppxQkAQg2cvD0gHI2DqaCihDhEWY1tV0CJ0ZtLxRW2uXDnVbRku5g8LIXuvmVmY1umI2GlF0YqMM47r1jpxv1Cw/lMpM1hDFxa84t03NISEXJSjuwhz8foRFPiwCJqXOukQ0SGNrtQuuS93b4jYbciQndpMNeBmyIjIhb/bMBNlbAekcOZNJqJ/4UMkMgvGpTXLx4+Sb7r/N4K5djEXkTsRjoACmlZ0Q0Zplf2Pe49vcREFjyUq/uf7+q82otWqyR1wl2lFGv7QbafGnbqi2iDykzOnaz3XLBh7kpZIGNTNNKozEx+EPHTyaXpGKp1Ea96NXKI0rXkiSScVPyHVu+K"
+        "value": "COkOoa+R5ZylIGDmW5DgsGMyrgFVVLIlrZ6dcU90gpCu+G3I3JMDavsP1fFg/ytF++91va+Quyzr50T5M1TH2z2kggXGudpNtWu8u2FWkGX8q0DZ3B3+hU809smFdbFYAxq1Utse6bhEMTJ0Cb8ZNQ2XpTaR3FQfXdqFMJTYdfcFt/3IR1y3BqRsS3y6xTUFqhccKfVdZDarqBxr9fpzDG7XDNXAdbUMLtAnjqpB69hiWpBTb9h0gc4zofokCVje48tHEOpQyCWvhaYJAnDRKxixvevB7c7y0/R1amfRv6/lE1TPJ+tPiI87uGrH3VImj3LsqC1B/lPvFbdJ9iW0o77PHFVve5V95oQEHFFzNFb6Mcwk/taXjX6OqE8719VbXXgqGCDrBO5kc3R/VL8MNcm+I5HTXzCa8hWuHskWQOT8Ee75LlxV1qAkzeEv4WZGP8QjEfJrH0aR0kIBQGnJN/+xIxShiKVIGMd5JKZdKCOwcdDSdXcK0IbD0skW4YqL"
     }
 }
