@@ -9,6 +9,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_PATH = ROOT / "schemas" / "update-feed.schema.json"
 FEED_PATH = ROOT / "feed" / "latest.json"
+EMPTY_FIXTURE_PATH = ROOT / "tests" / "fixtures" / "empty-feed.json"
 
 
 def load_json(path):
@@ -68,7 +69,13 @@ class FeedSchemaTests(unittest.TestCase):
         cls.schema = load_json(SCHEMA_PATH)
         Draft202012Validator.check_schema(cls.schema)
         cls.validator = Draft202012Validator(cls.schema, format_checker=FormatChecker())
-        cls.feed = load_json(FEED_PATH)
+        cls.feed = load_json(EMPTY_FIXTURE_PATH)
+
+    def test_published_feed_matches_contract(self):
+        document = load_json(FEED_PATH)
+        self.validator.validate(document)
+        validate_signature_encodings(document)
+        validate_signer_bindings(document)
 
     def test_empty_feed_matches_schema(self):
         self.validator.validate(self.feed)

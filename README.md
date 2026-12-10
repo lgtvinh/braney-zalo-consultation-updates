@@ -1,12 +1,12 @@
 # Braney Zalo client update feed
 
-This public repository distributes public plugin release ZIPs and signed update metadata at [`feed/latest.json`](feed/latest.json). The committed feed is an empty schema fixture, not a production feed: its example key ID is not trusted and its `AA==` signature is deliberately invalid.
+This public repository distributes public plugin release ZIPs and signed update metadata at [`feed/latest.json`](feed/latest.json). The live feed is generated and signed by the BRANEY Zalo manager. The empty test fixture is stored separately under `tests/fixtures`.
 
 GitHub and HTTPS are transport only. Clients must verify signatures against locally trusted public keys, reject rollback, and verify each downloaded ZIP's SHA-256 before considering an update. Update eligibility and installation decisions are enforced locally by the plugin. Offline clients learn about releases and revocations only after reconnecting or installing a new package; revocation is never instantaneous while offline.
 
 ## Feed contract
 
-The top-level JSON object has exactly `schema_version`, `sequence`, `issued_at`, `release`, `revocations`, `key_rollover`, and `signature`. Validate its shape with [`schemas/update-feed.schema.json`](schemas/update-feed.schema.json). The schema-valid sample at [`feed/latest.json`](feed/latest.json) contains no release, revocations, or rollover data and is not cryptographically valid.
+The top-level JSON object has exactly `schema_version`, `sequence`, `issued_at`, `release`, `revocations`, `key_rollover`, and `signature`. Validate its shape with [`schemas/update-feed.schema.json`](schemas/update-feed.schema.json). The [empty JSON fixture](tests/fixtures/empty-feed.json) uses a dummy signature and is for structural tests only.
 
 | Field | Meaning |
 | --- | --- |
@@ -30,15 +30,13 @@ Clients persist the highest accepted feed sequence and reject a lower sequence. 
 
 ## Operator publishing procedure
 
-1. Build a release ZIP containing only public plugin files. Inspect it for credentials, configuration, customer data, and private material.
-2. Publish the ZIP and release notes at stable HTTPS URLs. Calculate the ZIP's SHA-256 and place the lowercase hex digest in `release.package_sha256`.
-3. Edit `feed/latest.json`: set the next strictly increasing sequence, UTC timestamp, release metadata, and any signed revocation snapshot or rollover chain needed. Increment the feed sequence for every change, including revocation-only and rollover-only updates.
-4. Canonicalize the complete top-level object excluding `signature` with an RFC 8785 implementation. Sign those bytes locally with the active RSA private key using RSA PKCS#1 v1.5/SHA-256. Do not put the private key in this repository, GitHub Actions, a GitHub secret, or the release ZIP. Set the matching SPKI SHA-256 key ID, `algorithm`, `encoding`, and padded Base64 signature value.
-5. Verify the signature locally with the corresponding public key, validate the JSON against the schema, and run `python -m unittest discover -s tests -p "validate_*.py" -v`. CI performs structural/schema checks only; it cannot verify a production signature without a trusted production key.
-6. Publish the signed feed and ZIP manually through the normal reviewed repository/release process. The workflow is read-only and does not publish artifacts.
-
-Never put an RSA private key into GitHub Actions secrets as part of this setup. Automated signing or deployment would require a separate security review and deliberately configured protected environment; none is implemented here.
+1. Build and verify the public client ZIP.
+2. Upload the ZIP to the GitHub Release for the matching tag, such as `v1.0.0`.
+3. Record the ZIP URL and SHA-256 in the manager. Use the manager to sign and publish the feed to `feed/latest.json`. Keep the signing key in the manager.
+4. Check the **Validate update feed** run for the publishing commit. Fix any issues in the manager or release and publish the corrected feed through the manager.
 
 ## Validation
 
-The GitHub Actions workflow runs on pushes, pull requests, and manual dispatch with only `contents: read`. It validates the schema and safe empty sample, then checks invalid sequence, digest, revocation-ID, and rollover-chain cases. It does not publish files or claim that a schema-valid document has a valid signature.
+**Validate update feed** runs on pushes, pull requests, and manual dispatch with `contents: read`. It checks the live feed against the schema, signer IDs and Base64 format, and tests an empty fixture separately. On the main branch, outside pull requests, it also downloads the ZIP from this repository's public release and compares its SHA-256 with the feed. External package URLs are reported and skipped by the download check.
+
+The workflow reports errors after publication. The manager publishes the feed and clients verify its cryptographic signature and the downloaded ZIP before applying an update.
