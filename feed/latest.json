@@ -1,19 +1,19 @@
 {
     "schema_version": 1,
-    "sequence": 15,
-    "issued_at": "2026-12-15T07:48:40Z",
+    "sequence": 16,
+    "issued_at": "2026-12-15T08:47:20Z",
     "release": {
-        "version": "1.0.0",
-        "released_at": "2026-12-10T05:53:47Z",
-        "package_url": "https://github.com/lgtvinh/braney-zalo-consultation-updates/releases/download/v1.0.0/braney-zalo-consultation-client-1.0.0.zip",
-        "package_sha256": "9709ccbeb1a90ef41275bc8f4f89bc69e1d01eae173c818b640bc2948887df99",
-        "release_notes_url": "https://github.com/lgtvinh/braney-zalo-consultation-updates/releases/tag/v1.0.0"
+        "version": "1.0.3",
+        "released_at": "2026-12-15T08:47:15Z",
+        "package_url": "https://github.com/lgtvinh/braney-zalo-consultation-updates/releases/download/v1.0.3/braney-zalo-consultation-client-1.0.3.zip",
+        "package_sha256": "1e6bbbcadca940afb2176d18f5eb2061dc3c2b1585c22081b799157923fcd401",
+        "release_notes_url": "https://github.com/lgtvinh/braney-zalo-consultation-updates/releases/tag/v1.0.3"
     },
     "revocations": {
         "payload": {
             "schema_version": 1,
-            "sequence": 15,
-            "issued_at": "2026-12-15T07:48:40Z",
+            "sequence": 16,
+            "issued_at": "2026-12-15T08:47:20Z",
             "revoked_ids": [
                 "2f2f84aa-b2a3-4fb2-a4c7-80d88c577ec5",
                 "35dc4904-d9c6-4ccb-9911-bd0c045ee8fe",
@@ -27,14 +27,15 @@
                 "a846a34d-189a-4f67-b3b3-5b8914edfad2",
                 "ad02cab3-f602-4b9d-b9ed-7a18896a2efd",
                 "d1c050bf-eb19-4d65-90ee-84cab5a03354",
-                "e4dbafcb-e3de-40e6-bac6-3a137b216bd3"
+                "e4dbafcb-e3de-40e6-bac6-3a137b216bd3",
+                "f35a1944-cf2a-4837-9ece-3009707e3000"
             ]
         },
         "signature": {
             "key_id": "sha256:b0333bee90efd3fef98ff25790b173b2a0bd3fdd7d55e30cb011d3ac023fa2a8",
             "algorithm": "RSASSA-PKCS1-v1_5-SHA256",
             "encoding": "base64",
-            "value": "Hxi4evty4zakWgnhmpHxqYYhrv333ogUVDF9aeOI066ZCjSJgk1KtU/oXhMOW9+Xh1j8QwpBotdCE7DJbEfbPeNJr4RwP8y3m1Pm28uc4tOeCQ6W62wxvguzHrDt+0aiGT3oinIvJ1P9oCUN+FElztnUJkUMlC6FteuonczVbjTSw8i4UWlXzhOBSRravEUvOVwQcrVweMXVpSVBoa70chEk+cSqSb/gITCGuBWJg3QFwFpT1NVs3xOzh23YcrJjomWT9ooXyladiBeGwVnBUImUPMW4lTuFEMUfdgSUOrZYGGPLX90ZKl9kqXuYxgPV0d8EYgTaPbSLm158tSoDv6ZXAEm7DMmJP0SdFGXyPWBGuDaRynz9/Tw80G2IY6NZS4z13CFY0YaNdghjhktJdthkVwdkNlvzIoLYqXZSz65Yo+k6o0ehgDvX6o2Uge0hopuEg0Ca4whBTCoqId/SR1JM5NBUH0Kk90CPM0gvdWMnk2bPOKFGfeKImFUlDgi2"
+            "value": "pyNEenZ4Q+8TG3m8nR7S2pCSdw0on2QgTEsWaMluY17wbgbkTcaGJoxafhuggCDFJCtr2sn2EoYjDbvKb5UyHNo91Bsej/izkjKVPzzAeil3DvKRv0cC0nmTKqN5CyfgK9vbEMy8N+WlTVYupTRL6SnegXxGxyqJgn4EawYbpZ0KKLL2oeWRCdEodfbThp7D/IxV68rYLMNymTmfqLPvQYlbWRTvVoGWu6eFKsN2Mj58QrYUCyuAm9c7Di3Hh4veLfk+kvu4iv+CMImZIHRS9pADL/0FxvO9r60itJJjJUMNFX3Oz9wwGhRSGYiv95hSUK/CsaCuTueuBvMGWwtTUib/e4zVWpcPml87LMQ2A5TUOaqF23Xfudcaym8KhfkKorBEIOxq+xgwZ5BR92DxKaGXi/mwDAgPrN3t9hPs4s5yIxRkNUOZQ0JI9ngsg+MZWnoq0CAffaU6FiBLqtYZRnU1tnTnthq56ThNIESmyVyQndFzIb2J2ew7eCgVBkG3"
         }
     },
     "key_rollover": null,
@@ -42,6 +43,6 @@
         "key_id": "sha256:b0333bee90efd3fef98ff25790b173b2a0bd3fdd7d55e30cb011d3ac023fa2a8",
         "algorithm": "RSASSA-PKCS1-v1_5-SHA256",
         "encoding": "base64",
-        "value": "FqyBB57fYo8CzhnKBVnXGnRZhw89PYgujL/6E2K9pjS3EErYPjU0T8YWJudjixLyJ02ZCNZEpKBrBlfNv7rS6qrjKXCMiRWqWTxBY07Bx7oi4vHNInMcx8eJh9X7BAzjMYAmxPo3pOUfK32B9WqSFndgi1d+LyvVv+C3bS8VMrrdqUmjEZ1faarewvDdltFOwIW9xPTVSc1ZOEFSMo7nz1tiregvqpqfDpRpp7hwQCiamBB7RzIhnZmC6iQiBsCB5nFICv60Gaa15DDtejoBtyOFi6+fwQLd0qsPXxUh27bpgwzBSv69X0AUIW6AXBiAxYu/8CcwWM5PB7CBYu4Yu8mIFkat1XzfHpqXHC1m32JEHz6f4mok1cHyOu4Nr4HkyAYTq1rDbzCvMY12DmlbYHPyD0XWpADfWTIj9FZqg2NhVB9zNpXGXRMuZDcuYN7fao29TN0LLPurxBOLpufxov0E/54xLyTaUKk28GQKMcYtWvuC1Hqt5E09fZ8dVlrN"
+        "value": "d3Bb4KtMqK0dFpD8Wi9371X+Ez++EGEksXeZ8aCyXlYb23wBnhf4k3op9LelL+zHAH9mqRwl0JMFR8CdoG6nzDTDf8xoHrrnxXkv8TS+AqTwBSPczTRsMHFAPVOFIBws2LgtWMNm+hB8fWMRHP+1JZezGVsjAdfdApaGpc1Iu03rMtV7caSK5LujOxy+VCYv8DlgofV77ud72yUicRVuLFM01Qkd5roAKIB24A9QKOFxotckdEHylB1Cb7P04R1g7ALz/gIealAHy62BEl/SfHoFfvkchqoJGh6VsjN4nv+lsSV+8AEkThxTYN+GEpkotkMDbmu7FJ22e/EpXm1y+poF3AlRc1Lcpmyst2OMsZSJ+4S0SVWZWgS9JULHIBijnZigdK5yi9t9zQhTASzkyX8JCg1dnYySVxpmtXJNwW6FGhtpGvSd7EOqXPqzrJl8xqwd/KQJ8hjVjfMyGCxgNinjiL/l020QBU+SsUx8HQhgoBH9QkMURkiVXf/TajSq"
     }
 }
